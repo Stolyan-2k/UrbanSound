@@ -1,0 +1,6 @@
+outs:
+- md5: 24d721eb07a71fbe92e87b4e1e692445.dir
+  size: 7089558945
+  nfiles: 8748
+  hash: md5
+  path: UrbanSound8K
