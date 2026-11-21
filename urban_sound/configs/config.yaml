@@ -1,0 +1,26 @@
+defaults:
+  - audio: logmel
+  - model: baseline
+  - _self_
+
+data:
+  root: data/UrbanSound8K
+  remote: local
+train:
+  seed: 42
+  epochs: 20
+  batch_size: 32
+  workers: 0
+  accelerator: auto
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_fold: 9
+  test_fold: 10
+  limit_per_fold: null
+tracking:
+  uri: http://127.0.0.1:8080
+  experiment: urban-sound
+  plots: plots
+production:
+  opset: 17
+  artifact: artifacts/model
+  model_name: urban-sound
