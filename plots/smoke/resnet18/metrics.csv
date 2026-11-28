@@ -1,0 +1,6 @@
+epoch,step,test_accuracy,test_f1_air_conditioner,test_f1_car_horn,test_f1_children_playing,test_f1_dog_bark,test_f1_drilling,test_f1_engine_idling,test_f1_gun_shot,test_f1_jackhammer,test_f1_siren,test_f1_street_music,test_loss,test_macro_f1,train_loss,val_accuracy,val_loss,val_macro_f1
+0,3,,,,,,,,,,,,,,,0.0,3.4394314289093018,0.0
+0,3,,,,,,,,,,,,,,1.817194938659668,,,
+1,7,,,,,,,,,,,,,,,0.0,3.75496768951416,0.0
+1,7,,,,,,,,,,,,,,1.623544454574585,,,
+2,8,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.813225269317627,0.0,,,,
