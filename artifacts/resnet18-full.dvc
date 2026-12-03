@@ -1,0 +1,6 @@
+outs:
+- md5: f12e686c32be4319739f12f38acaa59f.dir
+  size: 44720446
+  nfiles: 2
+  hash: md5
+  path: resnet18-full
