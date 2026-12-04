@@ -1,0 +1,7 @@
+uv.lock
+.venv/
+.dvc/
+.dvc-store/
+data/
+artifacts/
+plots/

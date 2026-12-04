@@ -1,0 +1,4 @@
+name: baseline
+learning_rate: 0.001
+warmup_epochs: 0
+pretrained: false

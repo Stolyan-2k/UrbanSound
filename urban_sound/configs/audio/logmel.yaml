@@ -1,0 +1,10 @@
+sample_rate: 22050
+seconds: 4
+n_fft: 1024
+hop_length: 512
+n_mels: 128
+top_db: 80
+gain_db: 4
+shift_seconds: 0.2
+time_mask: 16
+freq_mask: 12
