@@ -53,3 +53,7 @@ torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'win32' or sys
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+[tool.uv]
+# This FastAPI line supports the OpenTelemetry API used by MLflow Serving.
+constraint-dependencies = ["fastapi>=0.115,<0.130"]

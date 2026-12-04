@@ -1,6 +1,8 @@
 import csv
 import hashlib
+import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +14,7 @@ FOLDS = tuple(range(1, 11))
 
 
 def dvc(*args):
-    subprocess.run(["dvc", *map(str, args)], check=True)
+    subprocess.run(["dvc", *map(str, args)], check=True, stdout=sys.stderr)
 
 
 def pull(path, remote):
@@ -43,7 +45,7 @@ def download_data(root, remote):
                 raise ValueError("UrbanSound8K archive checksum mismatch")
             with tarfile.open(archive) as stream:
                 stream.extractall(temporary, filter="data")
-            (temporary / "UrbanSound8K").rename(root)
+            shutil.move(temporary / "UrbanSound8K", root)
     pointer = root.with_suffix(".dvc")
     if downloaded or not pointer.is_file():
         dvc("add", root)

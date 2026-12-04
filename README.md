@@ -153,7 +153,7 @@ uv run --no-sync urban-sound infer data/UrbanSound8K/audio/fold1/101415-3-0-2.wa
 
 Результат — JSON с полями class_id, class_name и probabilities. Индексы десяти вероятностей соответствуют порядку классов в metadata.json. Для готового локального комплекта достаточно базовых зависимостей (uv sync --locked --no-dev). Если комплект доступен только в DVC, установите группу train для команды dvc pull.
 
-Для HTTP-инференса запишите готовый комплект в MLflow. Во второй команде замените MODEL_URI значением, которое вернула первая:
+Для HTTP-инференса запишите готовый комплект в MLflow. В PowerShell задайте адрес того же сервера через `$env:MLFLOW_TRACKING_URI = "http://127.0.0.1:8080"` (в Bash используйте `export MLFLOW_TRACKING_URI=http://127.0.0.1:8080`). Во второй команде замените MODEL_URI значением, которое вернула первая:
 
 ```shell
 uv run --no-sync urban-sound log-serving artifacts/model
@@ -167,3 +167,9 @@ $wav = [IO.File]::ReadAllBytes((Resolve-Path 'data/UrbanSound8K/audio/fold1/1014
 $body = @{ dataframe_records = @(@{ wav_base64 = [Convert]::ToBase64String($wav) }) } | ConvertTo-Json -Depth 4
 Invoke-RestMethod http://127.0.0.1:5000/invocations -Method Post -ContentType 'application/json' -Body $body
 ```
+
+## Проверочный запуск
+
+Проверка выполнена на 40 записях UrbanSound8K, по четыре на фолд. Для обучения использованы 32 фрагмента, для выбора контрольной точки и теста — по четыре. Обе модели прошли две эпохи на CPU с seed 42 и размером батча 8. Для ResNet18 первая эпоха обучала классификатор, вторая — всю сеть. В каталогах [базовой CNN](plots/smoke/baseline/) и [ResNet18](plots/smoke/resnet18/) сохранены журналы и графики этих запусков.
+
+На четырёх тестовых фрагментах обе модели получили accuracy и macro-F1, равные нулю. Эксперимент проверяет выполнение команд на малой выборке. Для оценки целевых метрик проекта требуется обучение на полном UrbanSound8K по описанной выше схеме.

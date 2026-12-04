@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -48,11 +49,18 @@ def export_bundle(checkpoint, config):
         )
         session = ort.InferenceSession(str(target), providers=["CPUExecutionProvider"])
         actual = session.run(None, {"features": sample.numpy()})[0]
+        del session
         np.testing.assert_allclose(
             actual, model(sample).detach().numpy(), rtol=1e-4, atol=1e-5
         )
         (stage / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
-        stage.rename(bundle)
+        bundle.mkdir()
+        try:
+            for file in stage.iterdir():
+                shutil.copyfile(file, bundle / file.name)
+        except OSError:
+            shutil.rmtree(bundle)
+            raise
     dvc("add", bundle)
     dvc("push", "-r", config["data"]["remote"], bundle.with_suffix(".dvc"))
     return bundle
