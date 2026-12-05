@@ -35,7 +35,7 @@ class Clips(Dataset):
             else None
         )
         audio = self.metadata["audio"]
-        features = logmel(path, audio, rng)
+        features = logmel(path, audio, rng, crop=True)
         result = normalize(
             features, self.metadata["mean"], self.metadata["std"], audio, rng
         )
@@ -46,7 +46,7 @@ def describe(rows, audio):
     total = square = 0.0
     count = 0
     for path, _ in rows:
-        features = logmel(path, audio).astype(np.float64)
+        features = logmel(path, audio, crop=True).astype(np.float64)
         total += features.sum()
         square += np.square(features).sum()
         count += features.size
@@ -117,7 +117,7 @@ class Classifier(pl.LightningModule):
         self.report("test")
 
 
-def run_fold(config, root, training, validation, test):
+def run_fold(config, root, training, validation, test, checkpoint=None):
     import pandas as pd
 
     params = config["train"]
@@ -176,7 +176,7 @@ def run_fold(config, root, training, validation, test):
         if validation
         else None
     )
-    trainer.fit(model, loader(rows, True), val)
+    trainer.fit(model, loader(rows, True), val, ckpt_path=checkpoint)
     result = trainer.test(
         model,
         dataloaders=loader(load_rows(root, [test], params["limit_per_fold"])),

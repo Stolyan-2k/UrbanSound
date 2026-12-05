@@ -177,6 +177,16 @@ Invoke-RestMethod http://127.0.0.1:5000/invocations -Method Post -ContentType 'a
 | baseline | 0.6378 ± 0.0896 | 63.04% ± 8.70 п. п. |
 | resnet18 | 0.8039 ± 0.0485 | 79.16% ± 5.06 п. п. |
 
+Подробные метрики по фолдам и графики доступны для [CNN](plots/full/baseline/) и [ResNet18](plots/full/resnet18/).
+
+### Готовая модель
+
+Скачайте [архив ResNet18](https://github.com/Stolyan-2k/UrbanSound/releases/download/urbansound8k-v1/resnet18-onnx.zip) и распакуйте его в корне проекта. В архиве лежат ONNX и параметры обработки аудио из основного запуска с выбором контрольной точки по fold 9.
+
+```shell
+uv run --no-sync urban-sound infer example.wav --bundle artifacts/resnet18-full
+```
+
 ## Проверочный запуск
 
 Проверка выполнена на 40 записях UrbanSound8K, по четыре на фолд. Для обучения использованы 32 фрагмента, для выбора контрольной точки и теста — по четыре. Обе модели прошли две эпохи на CPU с seed 42 и размером батча 8. Для ResNet18 первая эпоха обучала классификатор, вторая — всю сеть. В каталогах [базовой CNN](plots/smoke/baseline/) и [ResNet18](plots/smoke/resnet18/) сохранены журналы и графики этих запусков.

@@ -18,14 +18,17 @@ CLASSES = (
 )
 
 
-def logmel(path, config, rng=None):
+def logmel(path, config, rng=None, *, crop=False):
     with sf.SoundFile(Path(path)) as stream:
         if stream.format not in {"WAV", "WAVEX", "RF64"} or not stream.frames:
             raise ValueError(f"Expected a non-empty WAV file: {path}")
-        if stream.frames > stream.samplerate * config["seconds"]:
+        max_frames = stream.samplerate * config["seconds"]
+        if stream.frames > max_frames and not crop:
             raise ValueError(f"WAV exceeds {config['seconds']} seconds: {path}")
         sample_rate = stream.samplerate
-        audio = stream.read(dtype="float32", always_2d=True).mean(axis=1)
+        audio = stream.read(
+            frames=min(stream.frames, max_frames), dtype="float32", always_2d=True
+        ).mean(axis=1)
     if not np.isfinite(audio).all():
         raise ValueError(f"WAV contains non-finite samples: {path}")
     target_rate = config["sample_rate"]
